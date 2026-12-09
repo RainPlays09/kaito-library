@@ -1,3 +1,5 @@
+@import "./styles/dark.css";
+
 @font-face {
   font-family: "GoogleSansFlex";
   src: url("./assets/fonts/GoogleSansFlex.woff2") format("woff2-variations");
@@ -15,4 +17,102 @@ body {
   display: grid;
   place-items: center;
   height: 100svh;
+  background-color: var(--md-sys-color-on-primary-fixed);
+}
+
+.container .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  grid-template-areas:
+    "box1 box1 box2"
+    "box1 box1 box2"
+    "box1 box1 box2"
+    "box3 box4 box2"
+    "box3 box4 box5"
+    "box3 box4 box5";
+  gap: 1rem;
+}
+
+.kaito-info {
+  width: 250px;
+  display: grid;
+  align-items: center;
+}
+
+.kaito-info h1 {
+  color: var(--md-sys-color-primary-container);
+}
+
+.kaito-info p {
+  font-size: 10px;
+}
+
+.icon-container {
+  display: grid;
+  place-items: center;
+}
+
+.icon-container .ice-cream-icon {
+  --dimension: 100px;
+  width: var(--dimension);
+  height: var(--dimension);
+}
+
+.icon-container .ice-cream-icon * {
+  fill: var(--md-sys-color-primary-container);
+}
+
+.container .grid [class*="cell-"] {
+  padding: 15px;
+  border-radius: 20px;
+  min-height: 110px;
+  background-color: var(--md-sys-color-primary);
+}
+
+.cell-1 {
+  grid-area: box1;
+  display: flex;
+  justify-content: space-around;
+  flex-direction: row;
+}
+
+.cell-2 {
+  grid-area: box2;
+  background-image: url("./assets/images/card_after_training.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.cell-3 {
+  grid-area: box3;
+}
+
+.cell-3 .kaito-chibi {
+  height: 150px;
+  transition: transform 500ms cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.cell-3:hover .kaito-chibi {
+  transform: rotateZ(360deg);
+}
+
+.cell-3 .kaito-transparent {
+  width: 200px;
+}
+
+.cell-4 {
+  grid-area: box4;
+  display: grid;
+  place-items: center;
+}
+
+.cell-4 h1 {
+  font-size: 15px;
+  width: 150px;
+  text-align: center;
+}
+
+.cell-5 {
+  grid-area: box5;
 }
